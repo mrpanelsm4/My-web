@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APK Hub — Direct &amp; Verified APK Downloads</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-40 -left-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-slate-950/80 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 p-0.5 shadow-lg shadow-emerald-500/20">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center group-hover:bg-slate-900 transition">
+            <!-- Android / Download Icon -->
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">APK Hub</span>
+          <span class="hidden sm:block text-[11px] text-emerald-400 font-medium -mt-1">Verified Direct Releases</span>
+        </div>
+      </a>
+
+      <!-- Top-Right Corner Admin Controls -->
+      <div id="nav-auth-area" class="flex items-center gap-2 sm:gap-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- Hero / Featured APK Download Section -->
+    <section id="featured-section">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+    <!-- 3-Step How to Install Guide -->
+    <section class="space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-6 rounded-full bg-gradient-to-b from-emerald-400 to-cyan-400"></span>
+          How to Install APK
+        </h2>
+        <span class="text-xs text-slate-400">Quick 3-Step Guide</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Step 1 -->
+        <div class="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-5 hover:border-emerald-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 font-bold flex items-center justify-center mb-3 border border-emerald-500/20">1</div>
+          <h3 class="font-semibold text-white mb-1">Download APK</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Tap the <span class="text-emerald-400 font-medium">Download APK</span> button to save the verified installation file directly to your Android device.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-5 hover:border-cyan-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 font-bold flex items-center justify-center mb-3 border border-cyan-500/20">2</div>
+          <h3 class="font-semibold text-white mb-1">Allow Unknown Sources</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">If prompted, open <span class="text-slate-200 font-medium">Settings &rarr; Install Unknown Apps</span> and enable permission for your browser.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-5 hover:border-emerald-500/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 font-bold flex items-center justify-center mb-3 border border-emerald-500/20">3</div>
+          <h3 class="font-semibold text-white mb-1">Tap to Install</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Open the downloaded <code class="text-xs bg-slate-800 px-1.5 py-0.5 rounded text-cyan-300">.apk</code> file from your notifications or File Manager and tap <span class="text-slate-200 font-medium">Install</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APK Library / All Uploads Section -->
+    <section class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-gradient-to-b from-cyan-400 to-emerald-400"></span>
+            All Available APKs
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Browse all uploaded builds &amp; direct downloads</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="apk-count-badge" class="text-xs font-medium px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300">0 APKs</span>
+        </div>
+      </div>
+
+      <!-- APK Grid -->
+      <div id="apk-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/80 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>&copy; <span id="footer-year"></span> APK Hub. All files stored locally in browser IndexedDB.</p>
+      <p class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Direct Download Server Ready
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Admin Login</h3>
+            <p class="text-xs text-slate-400">Sign in to upload &amp; manage APKs</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeLoginModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="login-form" class="p-6 space-y-4">
+        <div id="login-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-medium"></div>
+
+        <div>
+          <label for="login-username" class="block text-xs font-medium text-slate-300 mb-1.5">Admin Username</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="admin"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition" />
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter password"
+              class="w-full px-3.5 py-2.5 pr-11 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition" />
+            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility('login-password', 'eye-icon-login')"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-white rounded-lg transition" aria-label="Show or hide password">
+              <svg id="eye-icon-login" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+          <span>Default Login:</span>
+          <span class="font-mono text-emerald-400">admin / admin123</span>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-[0.99]">
+          Sign In &amp; Open Upload Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD / UPLOAD APK MODAL ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Admin Panel</h3>
+            <p class="text-xs text-slate-400">Upload new APK or update admin password</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-4 flex gap-2 border-b border-slate-800 shrink-0">
+        <button type="button" id="tab-upload-btn" onclick="switchAdminTab('upload')"
+          class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-emerald-400 text-emerald-400 bg-slate-800/50 transition">
+          Upload APK
+        </button>
+        <button type="button" id="tab-password-btn" onclick="switchAdminTab('password')"
+          class="px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+          Change Password
+        </button>
+      </div>
+
+      <!-- Tab Content Scrollable Area -->
+      <div class="p-5 overflow-y-auto space-y-5">
+
+        <!-- TAB 1: UPLOAD APK -->
+        <form id="upload-form" class="space-y-4">
+          <!-- Drag & Drop Zone -->
+          <div id="drop-zone"
+            class="relative border-2 border-dashed border-slate-700 hover:border-emerald-500/70 rounded-2xl p-6 text-center bg-slate-950/60 transition cursor-pointer">
+            <input id="apk-file-input" type="file" accept=".apk,application/vnd.android.package-archive,*/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+            <div class="flex flex-col items-center gap-2 pointer-events-none">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <p id="file-drop-title" class="text-sm font-semibold text-white">Drop your .APK file here or tap to browse</p>
+              <p id="file-drop-subtitle" class="text-xs text-slate-400">Preferred: <span class="text-emerald-400">.apk</span> (any random file also works for testing)</p>
+            </div>
+          </div>
+
+          <!-- Form Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="apk-name" class="block text-xs font-medium text-slate-300 mb-1">App Name *</label>
+              <input id="apk-name" type="text" required placeholder="e.g., Turbo Booster Pro"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+            <div>
+              <label for="apk-version" class="block text-xs font-medium text-slate-300 mb-1">Version *</label>
+              <input id="apk-version" type="text" required value="v1.0.0" placeholder="v1.0.0"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="apk-android" class="block text-xs font-medium text-slate-300 mb-1">Min Android Version</label>
+              <input id="apk-android" type="text" value="Android 8.0+" placeholder="Android 8.0+"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+            </div>
+            <div>
+              <label for="apk-size-display" class="block text-xs font-medium text-slate-300 mb-1">Detected File Size</label>
+              <input id="apk-size-display" type="text" readonly placeholder="Auto-filled on file select"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-sm text-slate-400 cursor-not-allowed" />
+            </div>
+          </div>
+
+          <div>
+            <label for="apk-desc" class="block text-xs font-medium text-slate-300 mb-1">Short Description</label>
+            <textarea id="apk-desc" rows="2" placeholder="What's new in this APK release?"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition resize-none"></textarea>
+          </div>
+
+          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer select-none">
+            <input id="apk-featured" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500" />
+            <span class="text-xs font-medium text-slate-200">Set as Featured App on Hero Banner</span>
+          </label>
+
+          <!-- Upload Progress Bar -->
+          <div id="upload-progress-wrap" class="hidden space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-emerald-400 font-medium">Uploading &amp; saving to library...</span>
+              <span id="upload-progress-pct" class="text-slate-300 font-mono">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="upload-progress-bar" class="h-full w-0 bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-150 rounded-full"></div>
+            </div>
+          </div>
+
+          <button type="submit" id="upload-submit-btn"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-[0.99] disabled:opacity-50">
+            Upload &amp; Publish APK
+          </button>
+        </form>
+
+        <!-- TAB 2: CHANGE ADMIN PASSWORD -->
+        <form id="password-form" class="hidden space-y-4">
+          <div id="password-msg" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
+          <div>
+            <label for="current-pass" class="block text-xs font-medium text-slate-300 mb-1">Current Password</label>
+            <input id="current-pass" type="password" required placeholder="Enter current password"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+          </div>
+          <div>
+            <label for="new-pass" class="block text-xs font-medium text-slate-300 mb-1">New Password</label>
+            <input id="new-pass" type="password" required minlength="4" placeholder="At least 4 characters"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+          </div>
+          <div>
+            <label for="confirm-pass" class="block text-xs font-medium text-slate-300 mb-1">Confirm New Password</label>
+            <input id="confirm-pass" type="password" required minlength="4" placeholder="Re-enter new password"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-sm transition">
+            Update Admin Password
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-white">Delete APK?</h3>
+          <p id="delete-modal-text" class="text-xs text-slate-400 mt-0.5">This action cannot be undone.</p>
+        </div>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button type="button" onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-semibold transition">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONSTANTS & STATE
+    // =========================================================================
+    const DB_NAME = 'APKHubDatabase';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'apks';
+    const STORAGE_ADMIN_PASS = 'apkhub_admin_password';
+    const STORAGE_ADMIN_SESSION = 'apkhub_admin_logged_in';
+
+    let db = null;
+    let apkList = [];
+    let isAdmin = sessionStorage.getItem(STORAGE_ADMIN_SESSION) === 'true';
+    let selectedFile = null;
+    let pendingDeleteId = null;
+
+    // Initialize default admin password if not set
+    if (!localStorage.getItem(STORAGE_ADMIN_PASS)) {
+      localStorage.setItem(STORAGE_ADMIN_PASS, 'admin123');
+    }
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // INDEXEDDB HELPER FUNCTIONS
+    // =========================================================================
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const database = event.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (event) => {
+          db = event.target.result;
+          resolve(db);
+        };
+        request.onerror = (event) => reject(event.target.error);
+      });
+    }
+
+    function getAllApks() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          // Sort newest first
+          const items = (req.result || []).sort((a, b) => b.createdAt - a.createdAt);
+          resolve(items);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function saveApkRecord(record) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(record);
+        req.onsuccess = () => resolve(record);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteApkRecord(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // Pre-populate 1 realistic demo APK on first visit
+    async function seedDemoApkIfEmpty() {
+      const existing = await getAllApks();
+      if (existing.length === 0) {
+        const demoContent = 'PK\x03\x04 Demo APK Package generated by APK Hub. Replace or delete this via Admin Panel.';
+        const demoBlob = new Blob([demoContent], { type: 'application/vnd.android.package-archive' });
+        const demoRecord = {
+          id: 'demo-apk-001',
+          name: 'Nova Speed Booster',
+          version: 'v2.4.1',
+          androidVersion: 'Android 8.0+',
+          description: 'Lightweight performance optimizer and battery saver with clean dark UI, one-tap RAM cleanup, and zero ads.',
+          fileName: 'NovaSpeedBooster_v2.4.1.apk',
+          fileSize: '14.8 MB',
+          downloads: 1248,
+          featured: true,
+          releaseDate: formatDate(Date.now()),
+          createdAt: Date.now(),
+          blob: demoBlob,
+        };
+        await saveApkRecord(demoRecord);
+      }
+    }
+
+    // =========================================================================
+    // UTILITY FUNCTIONS
+    // =========================================================================
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function formatDate(timestamp) {
+      return new Date(timestamp).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-slate-900 border-emerald-500/40 text-emerald-300',
+        error: 'bg-slate-900 border-rose-500/40 text-rose-300',
+        info: 'bg-slate-900 border-cyan-500/40 text-cyan-300',
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-xs font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full shrink-0 ${type === 'error' ? 'bg-rose-400' : type === 'info' ? 'bg-cyan-400' : 'bg-emerald-400'}"></span>
+        <span class="text-slate-100">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      const icon = document.getElementById(iconId);
+      if (isPassword) {
+        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />`;
+      } else {
+        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />`;
+      }
+    }
+
+    // =========================================================================
+    // RENDERING UI
+    // =========================================================================
+    function renderNavAuth() {
+      const navAuth = document.getElementById('nav-auth-area');
+      if (isAdmin) {
+        navAuth.innerHTML = `
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Admin
+          </span>
+          <button type="button" onclick="openAdminModal('upload')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Upload APK
+          </button>
+          <button type="button" onclick="handleLogout()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs sm:text-sm font-medium transition">
+            Logout
+          </button>
+        `;
+      } else {
+        navAuth.innerHTML = `
+          <button type="button" onclick="openLoginModal()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/50 text-slate-100 text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Admin Login
+          </button>
+        `;
+      }
+    }
+
+    function renderFeaturedSection() {
+      const container = document.getElementById('featured-section');
+      const featured = apkList.find((a) => a.featured) || apkList[0];
+
+      if (!featured) {
+        container.innerHTML = `
+          <div class="bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 sm:p-12 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800 flex items-center justify-center text-slate-500">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+              </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-white">No APKs Uploaded Yet</h1>
+            <p class="text-sm text-slate-400 max-w-md mx-auto">Log in as Admin from the top-right corner to upload and publish your first APK release.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const initial = (featured.name || 'A').charAt(0).toUpperCase();
+      container.innerHTML = `
+        <div class="relative overflow-hidden bg-slate-900/70 backdrop-blur-xl border border-slate-800/90 rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <!-- Subtle top gradient bar -->
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-500"></div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <!-- Left App Info -->
+            <div class="flex flex-col sm:flex-row items-start gap-5 flex-1">
+              <!-- App Icon -->
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 p-0.5 shadow-xl shadow-emerald-500/20 shrink-0">
+                <div class="w-full h-full rounded-[22px] bg-slate-950/90 flex items-center justify-center">
+                  <span class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-br from-emerald-300 to-cyan-300 bg-clip-text text-transparent">${escapeHtml(initial)}</span>
+                </div>
+              </div>
+
+              <div class="space-y-3 flex-1">
+                <!-- Badges -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    Verified Safe
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
+                    ${escapeHtml(featured.version)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-medium">
+                    Featured Release
+                  </span>
+                </div>
+
+                <!-- Title & Description -->
+                <div>
+                  <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">${escapeHtml(featured.name)}</h1>
+                  <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl leading-relaxed">${escapeHtml(featured.description || 'Direct verified APK package ready for Android installation.')}</p>
+                </div>
+
+                <!-- Metadata Pills -->
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-slate-300">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                    Size: <strong class="text-white">${escapeHtml(featured.fileSize)}</strong>
+                  </span>
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    Requires: <strong class="text-white">${escapeHtml(featured.androidVersion)}</strong>
+                  </span>
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    Updated: <strong class="text-white">${escapeHtml(featured.releaseDate)}</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Primary Download CTA -->
+            <div class="flex flex-col items-stretch lg:items-end gap-3 shrink-0 lg:min-w-[240px]">
+              <button type="button" onclick="downloadApk('${featured.id}')"
+                class="w-full py-4 px-7 rounded-2xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-500 hover:from-emerald-300 hover:to-cyan-400 text-slate-950 font-extrabold text-base shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2.5 transition active:scale-[0.98]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download APK
+              </button>
+              <div class="flex items-center justify-center lg:justify-end gap-2 text-xs text-slate-400">
+                <span class="font-mono text-slate-300">${(featured.downloads || 0).toLocaleString()}</span> downloads &bull;
+                <span class="truncate max-w-[160px]" title="${escapeHtml(featured.fileName)}">${escapeHtml(featured.fileName)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderApkGrid() {
+      const grid = document.getElementById('apk-grid');
+      const countBadge = document.getElementById('apk-count-badge');
+      countBadge.textContent = `${apkList.length} ${apkList.length === 1 ? 'APK' : 'APKs'}`;
+
+      if (apkList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-slate-900/40 border border-dashed border-slate-800 rounded-2xl text-slate-400 text-sm">
+            No APK files in the library yet.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = apkList.map((apk) => {
+        const initial = (apk.name || 'A').charAt(0).toUpperCase();
+        return `
+          <div class="bg-slate-900/60 backdrop-blur-md border ${apk.featured ? 'border-emerald-500/40' : 'border-slate-800/80'} rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-slate-700 transition">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-300 font-extrabold text-lg shrink-0">
+                    ${escapeHtml(initial)}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-white truncate" title="${escapeHtml(apk.name)}">${escapeHtml(apk.name)}</h3>
+                    <div class="flex items-center gap-2 mt-0.5 text-xs">
+                      <span class="text-cyan-400 font-semibold">${escapeHtml(apk.version)}</span>
+                      <span class="text-slate-600">&bull;</span>
+                      <span class="text-slate-400">${escapeHtml(apk.fileSize)}</span>
+                    </div>
+                  </div>
+                </div>
+                ${apk.featured ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold border border-emerald-500/30 shrink-0">Featured</span>` : ''}
+              </div>
+
+              <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(apk.description || 'Direct APK package.')}</p>
+
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-800/80">
+                <span>${escapeHtml(apk.androidVersion)}</span>
+                <span>${(apk.downloads || 0).toLocaleString()} downloads</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <button type="button" onclick="downloadApk('${apk.id}')"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 font-bold text-xs flex items-center justify-center gap-2 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download APK
+              </button>
+
+              ${isAdmin ? `
+                <div class="flex items-center gap-2 pt-1">
+                  ${!apk.featured ? `
+                    <button type="button" onclick="setFeaturedApk('${apk.id}')"
+                      class="flex-1 py-2 px-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-[11px] font-semibold transition">
+                      Set as Featured
+                    </button>
+                  ` : `
+                    <span class="flex-1 py-2 px-3 rounded-xl bg-slate-950/60 border border-slate-800 text-slate-500 text-[11px] font-medium text-center">
+                      Currently Featured
+                    </span>
+                  `}
+                  <button type="button" onclick="openDeleteModal('${apk.id}', '${escapeHtml(apk.name).replace(/'/g, "\\'")}')"
+                    class="py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-[11px] font-semibold transition">
+                    Delete
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function refreshUI() {
+      apkList = await getAllApks();
+      renderNavAuth();
+      renderFeaturedSection();
+      renderApkGrid();
+    }
+
+    // =========================================================================
+    // DOWNLOAD, FEATURE & DELETE ACTIONS
+    // =========================================================================
+    async function downloadApk(id) {
+      const apk = apkList.find((item) => item.id === id);
+      if (!apk) return;
+
+      try {
+        // Trigger real file download from IndexedDB Blob
+        const blob = apk.blob instanceof Blob
+          ? apk.blob
+          : new Blob(['APK Hub Package'], { type: 'application/vnd.android.package-archive' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = apk.fileName || `${apk.name.replace(/\s+/g, '_')}.apk`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        // Increment download counter
+        apk.downloads = (apk.downloads || 0) + 1;
+        await saveApkRecord(apk);
+        await refreshUI();
+        showToast(`Downloading ${apk.fileName}...`, 'info');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to start download.', 'error');
+      }
+    }
+
+    async function setFeaturedApk(id) {
+      if (!isAdmin) return;
+      for (const item of apkList) {
+        item.featured = item.id === id;
+        await saveApkRecord(item);
+      }
+      await refreshUI();
+      showToast('Featured APK updated!', 'success');
+    }
+
+    function openDeleteModal(id, name) {
+      pendingDeleteId = id;
+      document.getElementById('delete-modal-text').textContent = `Are you sure you want to remove "${name}" from the library?`;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      await deleteApkRecord(pendingDeleteId);
+      closeDeleteModal();
+      await refreshUI();
+      showToast('APK deleted from library.', 'info');
+    });
+
+    // =========================================================================
+    // AUTHENTICATION & MODALS
+    // =========================================================================
+    function openLoginModal() {
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-form').reset();
+      const modal = document.getElementById('login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('login-username').focus(), 50);
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openAdminModal(tab = 'upload') {
+      switchAdminTab(tab);
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAdminTab(tab) {
+      const uploadForm = document.getElementById('upload-form');
+      const passForm = document.getElementById('password-form');
+      const uploadBtn = document.getElementById('tab-upload-btn');
+      const passBtn = document.getElementById('tab-password-btn');
+
+      if (tab === 'upload') {
+        uploadForm.classList.remove('hidden');
+        passForm.classList.add('hidden');
+        uploadBtn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-emerald-400 text-emerald-400 bg-slate-800/50 transition';
+        passBtn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition';
+      } else {
+        uploadForm.classList.add('hidden');
+        passForm.classList.remove('hidden');
+        document.getElementById('password-msg').classList.add('hidden');
+        passBtn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-emerald-400 text-emerald-400 bg-slate-800/50 transition';
+        uploadBtn.className = 'px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition';
+      }
+    }
+
+    // Login Form Submit -> Immediately opens Upload APK Panel on success!
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const savedPass = localStorage.getItem(STORAGE_ADMIN_PASS) || 'admin123';
+      const errorBox = document.getElementById('login-error');
+
+      if (username === 'admin' && password === savedPass) {
+        isAdmin = true;
+        sessionStorage.setItem(STORAGE_ADMIN_SESSION, 'true');
+        closeLoginModal();
+        await refreshUI();
+        showToast('Logged in as Admin! Upload panel opened.', 'success');
+        // Automatically open Upload APK panel immediately after login
+        openAdminModal('upload');
+      } else {
+        errorBox.textContent = 'Invalid username or password. Please try again.';
+        errorBox.classList.remove('hidden');
+      }
+    });
+
+    async function handleLogout() {
+      isAdmin = false;
+      sessionStorage.removeItem(STORAGE_ADMIN_SESSION);
+      closeAdminModal();
+      await refreshUI();
+      showToast('Logged out successfully.', 'info');
+    }
+
+    // Change Password Form
+    document.getElementById('password-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const currentPass = document.getElementById('current-pass').value;
+      const newPass = document.getElementById('new-pass').value;
+      const confirmPass = document.getElementById('confirm-pass').value;
+      const savedPass = localStorage.getItem(STORAGE_ADMIN_PASS) || 'admin123';
+      const msg = document.getElementById('password-msg');
+
+      if (currentPass !== savedPass) {
+        msg.textContent = 'Current password is incorrect.';
+        msg.className = 'p-3 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/30 text-rose-300';
+        return;
+      }
+      if (newPass !== confirmPass) {
+        msg.textContent = 'New passwords do not match.';
+        msg.className = 'p-3 rounded-xl text-xs font-medium bg-rose-500/15 border border-rose-500/30 text-rose-300';
+        return;
+      }
+
+      localStorage.setItem(STORAGE_ADMIN_PASS, newPass);
+      document.getElementById('password-form').reset();
+      msg.textContent = 'Admin password updated successfully!';
+      msg.className = 'p-3 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
+      showToast('Admin password updated!', 'success');
+    });
+
+    // =========================================================================
+    // DRAG & DROP + APK UPLOAD LOGIC
+    // =========================================================================
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('apk-file-input');
+
+    function handleFileSelected(file) {
+      if (!file) return;
+      selectedFile = file;
+
+      document.getElementById('file-drop-title').textContent = file.name;
+      document.getElementById('file-drop-subtitle').textContent = `Selected (${formatBytes(file.size)}) — Ready to upload`;
+      document.getElementById('apk-size-display').value = formatBytes(file.size);
+
+      // Auto-fill App Name from filename if empty
+      const nameInput = document.getElementById('apk-name');
+      if (!nameInput.value.trim()) {
+        const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+        nameInput.value = cleanName;
+      }
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleFileSelected(e.target.files[0]);
+      }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-emerald-400', 'bg-emerald-500/5');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-emerald-400', 'bg-emerald-500/5');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-emerald-400', 'bg-emerald-500/5');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFileSelected(e.dataTransfer.files[0]);
+      }
+    });
+
+    // Upload Form Submit with smooth simulated progress bar
+    document.getElementById('upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+
+      if (!selectedFile) {
+        showToast('Please select an APK or test file first.', 'error');
+        return;
+      }
+
+      const name = document.getElementById('apk-name').value.trim();
+      const version = document.getElementById('apk-version').value.trim() || 'v1.0.0';
+      const androidVersion = document.getElementById('apk-android').value.trim() || 'Android 8.0+';
+      const description = document.getElementById('apk-desc').value.trim() || 'Verified direct APK release.';
+      const setFeatured = document.getElementById('apk-featured').checked;
+
+      const submitBtn = document.getElementById('upload-submit-btn');
+      const progressWrap = document.getElementById('upload-progress-wrap');
+      const progressBar = document.getElementById('upload-progress-bar');
+      const progressPct = document.getElementById('upload-progress-pct');
+
+      submitBtn.disabled = true;
+      progressWrap.classList.remove('hidden');
+
+      // Smooth simulated upload progress
+      for (let pct = 10; pct <= 90; pct += 20) {
+        progressBar.style.width = pct + '%';
+        progressPct.textContent = pct + '%';
+        await new Promise((r) => setTimeout(r, 120));
+      }
+
+      try {
+        // If setFeatured is checked, unfeature existing APKs
+        if (setFeatured) {
+          for (const item of apkList) {
+            if (item.featured) {
+              item.featured = false;
+              await saveApkRecord(item);
+            }
+          }
+        }
+
+        const newRecord = {
+          id: 'apk-' + Date.now(),
+          name,
+          version,
+          androidVersion,
+          description,
+          fileName: selectedFile.name,
+          fileSize: formatBytes(selectedFile.size),
+          downloads: 0,
+          featured: setFeatured,
+          releaseDate: formatDate(Date.now()),
+          createdAt: Date.now(),
+          blob: selectedFile,
+        };
+
+        await saveApkRecord(newRecord);
+
+        progressBar.style.width = '100%';
+        progressPct.textContent = '100%';
+        await new Promise((r) => setTimeout(r, 200));
+
+        // Reset form
+        document.getElementById('upload-form').reset();
+        selectedFile = null;
+        document.getElementById('file-drop-title').textContent = 'Drop your .APK file here or tap to browse';
+        document.getElementById('file-drop-subtitle').innerHTML = 'Preferred: <span class="text-emerald-400">.apk</span> (any random file also works for testing)';
+        document.getElementById('apk-size-display').value = '';
+        progressWrap.classList.add('hidden');
+        progressBar.style.width = '0%';
+        submitBtn.disabled = false;
+
+        closeAdminModal();
+        await refreshUI();
+        showToast(`${name} published successfully!`, 'success');
+      } catch (err) {
+        console.error(err);
+        submitBtn.disabled = false;
+        progressWrap.classList.add('hidden');
+        showToast('Error saving APK. File might be too large for browser storage.', 'error');
+      }
+    });
+
+    // =========================================================================
+    // BOOTSTRAP APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await openDatabase();
+        await seedDemoApkIfEmpty();
+        await refreshUI();
+      } catch (err) {
+        console.error('Database initialization error:', err);
+        showToast('Could not initialize local storage.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
